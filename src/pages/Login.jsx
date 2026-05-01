@@ -125,7 +125,8 @@ function Login() {
 
       <footer className="w-full border-t border-white/5 bg-slate-950/60 backdrop-blur-2xl flex justify-center items-center px-12 py-6 relative z-10">
         <p className="text-xs uppercase tracking-[0.2em] text-slate-500">
-          © 2024 Valki-Blog. System Status: Operational.
+           © 2026 Valki Blog. All rights reserved.
+Powered by OS Company.
         </p>
       </footer>
     </div>

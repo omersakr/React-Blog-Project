@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { deletePost } from "../services/posts";
 import toast from "react-hot-toast";
 
-function PostCard({ post, onDelete }) {
+function PostCard({ post, onDelete, onOpenModal }) {
   const { user } = useAuth();
   const navigate = useNavigate();
   const isOwner = user && user.id === post.user_id;
@@ -73,7 +73,10 @@ function PostCard({ post, onDelete }) {
 
   return (
     <article className="backdrop-filter backdrop-blur-[40px] border border-white/10 shadow-[inset_0_1px_1px_rgba(255,255,255,0.1),0_20px_50px_rgba(0,0,0,0.3)] overflow-hidden group hover:shadow-[0_20px_60px_rgba(0,240,255,0.15)] transition-all duration-500 flex flex-col h-full rounded-xl">
-      <div className="relative overflow-hidden h-48">
+      <div 
+        className="relative overflow-hidden h-48 cursor-pointer"
+        onClick={() => onOpenModal(post)}
+      >
         {post.image ? (
           <img
             src={post.image}
@@ -87,15 +90,21 @@ function PostCard({ post, onDelete }) {
         )}
         
         {isOwner && (
-          <div className="absolute top-6 right-6 flex gap-3 opacity-0 group-hover:opacity-100 transition-all translate-y-2 group-hover:translate-y-0">
+          <div className="absolute top-6 right-6 flex gap-3 opacity-0 group-hover:opacity-100 transition-all translate-y-2 group-hover:translate-y-0 z-10">
             <button 
-              onClick={() => navigate(`/edit/${post.id}`)}
+              onClick={(e) => {
+                e.stopPropagation();
+                navigate(`/edit/${post.id}`);
+              }}
               className="flex items-center gap-2 px-4 py-2 backdrop-filter backdrop-blur-[24px] border border-white/10 rounded-full text-xs uppercase tracking-widest text-white hover:bg-cyan-400/20 hover:border-cyan-400/50 transition-all font-bold">
               <span className="material-symbols-outlined text-sm">edit</span>
               EDIT
             </button>
             <button
-              onClick={handleDelete}
+              onClick={(e) => {
+                e.stopPropagation();
+                handleDelete();
+              }}
               className="flex items-center gap-2 px-4 py-2 backdrop-filter backdrop-blur-[24px] border border-white/10 rounded-full text-xs uppercase tracking-widest text-white hover:bg-red-500/40 hover:border-red-500/50 transition-all font-bold"
             >
               <span className="material-symbols-outlined text-sm">delete</span>
@@ -105,11 +114,16 @@ function PostCard({ post, onDelete }) {
         )}
       </div>
 
-      <div className="p-6 flex-1 flex flex-col relative">
+      <div className="p-6 flex-1 flex flex-col relative cursor-pointer" onClick={() => onOpenModal(post)}>
         <h3 className="text-xl text-white mb-2 group-hover:text-cyan-400 transition-colors font-semibold">
           {post.title}
         </h3>
         <p className="text-slate-400 mb-4 line-clamp-2 text-sm">{post.content}</p>
+
+        <button className="text-cyan-400 text-sm font-bold hover:text-cyan-300 transition-colors flex items-center gap-1 mb-4">
+          <span>Read More</span>
+          <span className="material-symbols-outlined text-sm">arrow_forward</span>
+        </button>
 
         <div className="mt-auto pt-4 border-t border-white/5 flex items-center justify-between">
           <div className="flex items-center gap-3">

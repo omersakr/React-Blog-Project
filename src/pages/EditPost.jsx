@@ -130,31 +130,31 @@ function EditPost() {
 
           <header className="mb-10 relative z-10 text-center">
             <h1 className="text-5xl font-bold text-cyan-400 mb-2">
-              EDIT_POST
+              Edit Post
             </h1>
             <p className="text-slate-400 text-sm uppercase tracking-widest">
-              Modify Neural Archive
+              Update your post
             </p>
           </header>
 
           <form onSubmit={handleSubmit} className="space-y-6 relative z-10">
             <div className="group">
               <label className="text-xs uppercase tracking-widest text-slate-400 mb-2 block ml-1 font-bold">
-                POST_IDENTIFIER
+                Title
               </label>
               <input
                 type="text"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 className="w-full bg-black/20 shadow-[inset_4px_4px_8px_rgba(0,0,0,0.5),inset_-1px_-1px_4px_rgba(255,255,255,0.05)] border border-white/5 rounded-xl p-6 text-3xl font-semibold text-cyan-400 placeholder:text-slate-700 focus:ring-2 focus:ring-cyan-400/30 transition-all"
-                placeholder="ENTER SYSTEM HEADLINE..."
+                placeholder="Enter your post title..."
                 required
               />
             </div>
 
             <div className="group">
               <label className="text-xs uppercase tracking-widest text-slate-400 mb-2 block ml-1 font-bold">
-                VISUAL_ASSET_INJECTION
+                Image
               </label>
               <div
                 className="bg-black/20 shadow-[inset_4px_4px_8px_rgba(0,0,0,0.5),inset_-1px_-1px_4px_rgba(255,255,255,0.05)] border border-white/5 rounded-2xl border-dashed border-2 border-slate-700/30 p-12 text-center hover:border-cyan-400/40 transition-all flex flex-col items-center cursor-pointer"
@@ -168,7 +168,7 @@ function EditPost() {
                       className="w-full h-64 object-cover rounded-xl mb-4"
                     />
                     <p className="text-xs text-cyan-400 uppercase tracking-widest">
-                      {imageFile ? "New Image Selected ✓" : "Current Image"}
+                      {imageFile ? "New Image Selected" : "Current Image"}
                     </p>
                   </div>
                 ) : (
@@ -177,10 +177,10 @@ function EditPost() {
                       <span className="material-symbols-outlined text-cyan-400 text-3xl">cloud_upload</span>
                     </div>
                     <p className="text-xs text-cyan-400 mb-1 uppercase tracking-widest font-bold">
-                      DROP ARCHIVE OR BROWSE
+                      Click to upload image
                     </p>
                     <p className="text-xs text-slate-500 uppercase tracking-tighter">
-                      MAX SIZE: 10MB
+                      Max size: 10MB
                     </p>
                   </>
                 )}
@@ -196,13 +196,13 @@ function EditPost() {
 
             <div className="group">
               <label className="text-xs uppercase tracking-widest text-slate-400 mb-2 block ml-1 font-bold">
-                TRANSMISSION_BODY
+                Content
               </label>
               <textarea
                 value={content}
                 onChange={(e) => setContent(e.target.value)}
                 className="w-full bg-black/20 shadow-[inset_4px_4px_8px_rgba(0,0,0,0.5),inset_-1px_-1px_4px_rgba(255,255,255,0.05)] border border-white/5 rounded-2xl p-8 text-lg text-white placeholder:text-slate-700 focus:ring-2 focus:ring-cyan-400/30 transition-all leading-relaxed resize-none"
-                placeholder="START_TRANSMISSION..."
+                placeholder="Write your post content here..."
                 rows="12"
                 required
               ></textarea>
