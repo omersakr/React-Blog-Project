@@ -15,23 +15,11 @@ function PostModal({ post, isOpen, onClose }) {
   if (!isOpen || !post) return null;
 
   const getUserInitial = () => {
-    if (post.user_email) {
-      return post.user_email.charAt(0).toUpperCase();
-    }
-    if (post.user_id) {
-      return post.user_id.charAt(0).toUpperCase();
-    }
-    return "U";
+    return (post.username || "U").charAt(0).toUpperCase();
   };
 
   const getUserName = () => {
-    if (post.user_email) {
-      return post.user_email.split("@")[0];
-    }
-    if (post.user_id) {
-      return post.user_id.substring(0, 8);
-    }
-    return "User";
+    return post.username || "User";
   };
 
   return (

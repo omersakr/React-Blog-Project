@@ -14,7 +14,7 @@ export async function getAllPosts() {
   return data || [];
 }
 
-export async function createPost(title, content, imageUrl, userId, userEmail) {
+export async function createPost(title, content, imageUrl, userId, username) {
   const { data, error } = await supabase
     .from("posts")
     .insert([
@@ -23,7 +23,7 @@ export async function createPost(title, content, imageUrl, userId, userEmail) {
         content,
         image: imageUrl,
         user_id: userId,
-        user_email: userEmail,
+        username: username,
       },
     ])
     .select();

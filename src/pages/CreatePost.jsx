@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
 import { useAuth } from "../Context/AuthContext";
@@ -16,6 +16,13 @@ function CreatePost() {
 
   const { user } = useAuth();
   const navigate = useNavigate();
+
+  useEffect(() => {
+    if (!user) {
+      toast.error("Please login first");
+      navigate("/login");
+    }
+  }, [user, navigate]);
 
   const handleImageChange = (e) => {
     const file = e.target.files[0];
@@ -56,7 +63,15 @@ function CreatePost() {
       }
 
       toast.loading("Publishing post...", { id: "publish" });
-      const post = await createPost(title, content, imageUrl, user.id, user.email);
+      const username =
+        user.user_metadata?.username || user.email?.split("@")[0];
+      const post = await createPost(
+        title,
+        content,
+        imageUrl,
+        user.id,
+        username,
+      );
       toast.dismiss("publish");
 
       if (post) {
@@ -74,11 +89,11 @@ function CreatePost() {
   };
 
   return (
-    <div className="min-h-screen bg-[#10131a] bg-gradient-to-br from-[#10131a] via-[#10131a] to-[#1a0f2e]">
+    <div className="min-h-screen bg-[#10131a] bg-linear-to-br from-[#10131a] via-[#10131a] to-[#1a0f2e]">
       <Navbar />
 
       <main className="pt-32 pb-20 px-6 md:px-10 max-w-4xl mx-auto">
-        <div className="backdrop-filter backdrop-blur-[24px] border border-white/10 shadow-[inset_0_1px_1px_rgba(255,255,255,0.1),0_4px_30px_rgba(0,0,0,0.5)] rounded-[2rem] p-10 shadow-2xl relative overflow-hidden">
+        <div className="backdrop-filter backdrop-blur-xl border border-white/10 shadow-[inset_0_1px_1px_rgba(255,255,255,0.1),0_4px_30px_rgba(0,0,0,0.5)] rounded-[2rem] p-10 shadow-2xl relative overflow-hidden">
           <div className="absolute top-0 left-0 w-24 h-24 border-t-2 border-l-2 border-cyan-400/20 rounded-tl-[2rem]"></div>
           <div className="absolute bottom-0 right-0 w-24 h-24 border-b-2 border-r-2 border-purple-500/20 rounded-br-[2rem]"></div>
 
@@ -111,7 +126,7 @@ function CreatePost() {
                 Image
               </label>
               <div
-                className="bg-black/20 shadow-[inset_4px_4px_8px_rgba(0,0,0,0.5),inset_-1px_-1px_4px_rgba(255,255,255,0.05)] border border-white/5 rounded-2xl border-dashed border-2 border-slate-700/30 p-12 text-center hover:border-cyan-400/40 transition-all flex flex-col items-center cursor-pointer"
+                className="bg-black/20 shadow-[inset_4px_4px_8px_rgba(0,0,0,0.5),inset_-1px_-1px_4px_rgba(255,255,255,0.05)] border border-white/5 rounded-2xl border-dashed border-2  p-12 text-center hover:border-cyan-400/40 transition-all flex flex-col items-center cursor-pointer"
                 onClick={() => document.getElementById("imageInput").click()}
               >
                 {imagePreview ? (
@@ -128,7 +143,9 @@ function CreatePost() {
                 ) : (
                   <>
                     <div className="w-16 h-16 rounded-full bg-slate-800 flex items-center justify-center mb-4 shadow-[0_0_15px_rgba(0,240,255,0.4)]">
-                      <span className="material-symbols-outlined text-cyan-400 text-3xl">cloud_upload</span>
+                      <span className="material-symbols-outlined text-cyan-400 text-3xl">
+                        cloud_upload
+                      </span>
                     </div>
                     <p className="text-xs text-cyan-400 mb-1 uppercase tracking-widest font-bold">
                       Click to upload image

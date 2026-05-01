@@ -18,6 +18,16 @@ function Navbar() {
           <Link to="/" className="text-cyan-400 border-b-2 border-cyan-400 pb-1">
             Home
           </Link>
+          {!user && (
+            <>
+              <Link to="/login" className="text-slate-400 hover:text-cyan-400 transition-colors">
+                Login
+              </Link>
+              <Link to="/login?mode=register" className="text-slate-400 hover:text-cyan-400 transition-colors">
+                Register
+              </Link>
+            </>
+          )}
         </nav>
 
         <div className="flex items-center gap-4">
@@ -25,11 +35,11 @@ function Navbar() {
             <div className="flex items-center gap-4 border-l border-white/10 pl-6">
               <div className="flex items-center gap-3">
                 <span className="text-sm font-medium text-white">
-                  Hi, {user.email?.split("@")[0]}
+                  Hi, {user.user_metadata?.username || user.email?.split("@")[0]}
                 </span>
                 <div className="w-10 h-10 rounded-full p-[2px] bg-gradient-to-tr from-cyan-400 to-purple-500 shadow-[0_0_15px_rgba(0,240,255,0.3)]">
                   <div className="w-full h-full rounded-full bg-gradient-to-br from-slate-700 to-slate-900 flex items-center justify-center border-2 border-slate-900 text-white font-bold">
-                    {user.email?.charAt(0).toUpperCase()}
+                    {(user.user_metadata?.username || user.email)?.charAt(0).toUpperCase()}
                   </div>
                 </div>
               </div>
@@ -51,7 +61,7 @@ function Navbar() {
               </Link>
               <span className="text-white/20">/</span>
               <Link
-                to="/login"
+                to="/login?mode=register"
                 className="text-sm font-bold text-slate-400 hover:text-cyan-400"
               >
                 Register

@@ -26,8 +26,16 @@ export function AuthProvider({ children }) {
     return await supabase.auth.signInWithPassword({ email, password });
   };
 
-  const register = async (email, password) => {
-    return await supabase.auth.signUp({ email, password });
+  const register = async (email, password, username) => {
+    return await supabase.auth.signUp({ 
+      email, 
+      password,
+      options: {
+        data: {
+          username: username,
+        }
+      }
+    });
   };
 
   const logout = async () => {
